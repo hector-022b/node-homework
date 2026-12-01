@@ -1,17 +1,19 @@
 const waitForRouteHandlerCompletion = async (func, req, res) => {
-  let capturedError;
+  let next;
 
-  const next = jest.fn((error) => {
-    if (error) {
-      capturedError = error;
-    }
+  const promise = new Promise((resolve, reject) => {
+    next = jest.fn((error) => {
+      if (error) return reject(error);
+      resolve();
+    });
+
+    res.on("finish", () => {
+      resolve();
+    });
   });
 
   await func(req, res, next);
-
-  if (capturedError) {
-    throw capturedError;
-  }
+  await promise;
 
   return next;
 };
