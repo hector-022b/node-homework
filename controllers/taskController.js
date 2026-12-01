@@ -108,6 +108,11 @@ async function index(req, res, next) {
     const totalTasks = await prisma.task.count({
       where: whereClause,
     });
+    if (userTasks.length === 0) {
+      return res.status(404).json({
+        message: "Tasks not found.",
+      });
+    }
 
     const pagination = {
       page,
