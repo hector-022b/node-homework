@@ -30,7 +30,7 @@ app.use(
 app.use(helmet());
 
 // Parse request bodies and cookies
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use(xss());
 
