@@ -1,1 +1,13 @@
+Final Project: Node Backend
+
+I integrated the React frontend I developed during my React course with the Node.js backend, creating a complete full-stack application.
+
+- Built with Node.js, Express, PostgreSQL, and React.
+- The backend provides REST API functionality for user registration, login, authentication, and task management. 
+- Security features include JWT authentication, password hashing, protected routes, and Google reCAPTCHA registration protection.
+
+Backend Deployment (Render):
 https://node-homework-l8tx.onrender.com
+
+Frontend Deployment (Vercel):
+https://hector-ctd-todo.vercel.app/login
